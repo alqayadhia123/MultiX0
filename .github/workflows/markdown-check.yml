@@ -1,0 +1,26 @@
+name: Markdown checks
+
+on:
+  push:
+    branches:
+      - main
+      - profile-enhancement
+  pull_request:
+    branches:
+      - main
+      - profile-enhancement
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  markdown:
+    name: Lint profile documentation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Validate Markdown
+        run: npx --yes markdownlint-cli2@0.18.1
